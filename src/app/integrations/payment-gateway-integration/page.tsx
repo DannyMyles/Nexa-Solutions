@@ -10,6 +10,13 @@ export const metadata: Metadata = {
   title: "Payment Gateway Integration Kenya",
   description:
     "Connect PayPal, Stripe, Flutterwave, and Pesapal to ERPNext in Kenya — automated payment reconciliation, real-time invoice updates, and multi-gateway support.",
+  keywords: ["payment gateway integration Kenya", "Pesapal ERPNext integration", "Flutterwave ERPNext Kenya", "Stripe ERPNext integration", "PayPal ERPNext Kenya"],
+  openGraph: {
+    title: "Payment Gateway Integration Kenya | NexaGen Solutions Limited",
+    description: "Connect PayPal, Stripe, Flutterwave, and Pesapal to ERPNext in Kenya — automated payment reconciliation.",
+    url: "https://nexagensolutions.com/integrations/payment-gateway-integration",
+    type: "website",
+  },
   alternates: { canonical: "https://nexagensolutions.com/integrations/payment-gateway-integration" },
 };
 
@@ -64,7 +71,7 @@ export default function PaymentGatewayIntegrationPage() {
         <div className="relative mx-auto grid max-w-7xl gap-8 px-5 sm:px-6 lg:grid-cols-[1fr_1.15fr] lg:px-8">
             <div>
               <span className="text-sm font-semibold text-[#2F966E] uppercase tracking-wider">Integrations</span>
-              <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 mt-2">{item.label}</h1>
+              <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 mt-2">{`ERPNext ${item.label}`}</h1>
               <p className="text-sm text-gray-500 mt-1">(PayPal, Stripe, Flutterwave &amp; more)</p>
               <p className="text-lg text-gray-600 leading-relaxed mt-3">{item.description}</p>
               <div className="mt-8 flex flex-col sm:flex-row gap-3">

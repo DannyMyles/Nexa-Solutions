@@ -17,7 +17,14 @@ import ClientCarousel from "@/components/ClientCarousel";
 export const metadata: Metadata = {
   title: "Inventory & Warehouse Management Software Kenya",
   description:
-    "Streamline stock control with ERPNext. Improve accuracy, automate movements, and keep your warehouse operations audit-ready.",
+    "ERPNext inventory and warehouse management in Kenya — real-time stock tracking, barcode scanning, multi-warehouse transfers, and audit-ready reporting for Kenyan distributors and retailers.",
+  keywords: ["inventory management software Kenya", "warehouse management Kenya", "ERPNext inventory Kenya", "stock control software Kenya", "multi-warehouse ERP Kenya"],
+  openGraph: {
+    title: "Inventory & Warehouse Management Software Kenya | NexaGen Solutions Limited",
+    description: "ERPNext inventory and warehouse management in Kenya — real-time stock tracking, barcode scanning, and multi-warehouse transfers.",
+    url: "https://nexagensolutions.com/solutions/inventory-and-warehouse-management",
+    type: "website",
+  },
   alternates: { canonical: "https://nexagensolutions.com/solutions/inventory-and-warehouse-management" },
 };
 
@@ -104,7 +111,7 @@ export default function InventoryAndWarehouseManagementPage() {
         <div className="relative mx-auto grid max-w-7xl gap-8 px-5 sm:px-6 lg:grid-cols-[3fr_7fr] lg:px-8">
             <div>
               <span className="text-sm font-semibold text-[#2F966E] uppercase tracking-wider">Solutions</span>
-              <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 mt-2">{item.label}</h1>
+              <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 mt-2">{`ERPNext ${item.label}`}</h1>
               <p className="text-lg text-gray-600 leading-relaxed mt-4">{item.description}</p>
               <div className="mt-6 flex flex-wrap gap-2">
                 {item.pills.map((tag) => (

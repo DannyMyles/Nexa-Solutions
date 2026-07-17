@@ -115,7 +115,7 @@ export default function HrAndPayrollSoftwarePage() {
         <div className="relative mx-auto grid max-w-7xl gap-8 px-5 sm:px-6 lg:grid-cols-[3fr_7fr] lg:px-8">
             <div>
               <span className="text-sm font-semibold text-[#2F966E] uppercase tracking-wider">Solutions</span>
-              <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 mt-2">{item.label}</h1>
+              <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 mt-2">{`ERPNext ${item.label}`}</h1>
               <p className="text-lg text-gray-600 leading-relaxed mt-4">{item.description}</p>
               <div className="mt-6 flex flex-wrap gap-2">
                 {item.pills.map((tag) => (

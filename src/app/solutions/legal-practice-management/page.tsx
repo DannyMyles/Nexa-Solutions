@@ -17,7 +17,14 @@ import ClientCarousel from "@/components/ClientCarousel";
 export const metadata: Metadata = {
   title: "Legal Practice Management Software Kenya",
   description:
-    "Manage matters, clients, time billing, and compliance for law firms and legal departments with ERPNext.",
+    "ERPNext legal practice management software in Kenya — matter tracking, client billing, time recording, trust accounting, and compliance for law firms and legal departments.",
+  keywords: ["legal practice management software Kenya", "law firm software Kenya", "ERPNext legal Kenya", "matter management Kenya", "legal billing software Kenya"],
+  openGraph: {
+    title: "Legal Practice Management Software Kenya | NexaGen Solutions Limited",
+    description: "ERPNext legal practice management software in Kenya — matter tracking, client billing, and time recording for law firms.",
+    url: "https://nexagensolutions.com/solutions/legal-practice-management",
+    type: "website",
+  },
   alternates: { canonical: "https://nexagensolutions.com/solutions/legal-practice-management" },
 };
 
@@ -104,7 +111,7 @@ export default function LegalPracticeManagementPage() {
         <div className="relative mx-auto grid max-w-7xl gap-8 px-5 sm:px-6 lg:grid-cols-[3fr_7fr] lg:px-8">
             <div className="max-w-2xl">
               <span className="text-sm font-semibold text-[#2F966E] uppercase tracking-wider">Solutions</span>
-              <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 mt-2">{item.label}</h1>
+              <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 mt-2">{`ERPNext ${item.label}`}</h1>
               <p className="text-lg text-gray-600 leading-relaxed mt-4">{item.description}</p>
               <div className="mt-6 flex flex-wrap gap-2">
                 {item.pills.map((tag) => (

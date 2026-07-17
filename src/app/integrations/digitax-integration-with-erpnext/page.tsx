@@ -10,6 +10,13 @@ export const metadata: Metadata = {
   title: "DigiTax ERPNext Integration Kenya",
   description:
     "Connect ERPNext to DigiTax for compliant e-invoicing in Kenya — automated eTIMS submission, tax configuration, and KRA compliance reporting for Kenyan businesses.",
+  keywords: ["DigiTax ERPNext integration", "eTIMS integration Kenya", "KRA e-invoicing Kenya", "DigiTax Kenya", "ERPNext tax compliance Kenya"],
+  openGraph: {
+    title: "DigiTax ERPNext Integration Kenya | NexaGen Solutions Limited",
+    description: "Connect ERPNext to DigiTax for compliant e-invoicing in Kenya — automated eTIMS submission and KRA compliance reporting.",
+    url: "https://nexagensolutions.com/integrations/digitax-integration-with-erpnext",
+    type: "website",
+  },
   alternates: { canonical: "https://nexagensolutions.com/integrations/digitax-integration-with-erpnext" },
 };
 

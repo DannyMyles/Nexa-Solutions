@@ -6,9 +6,12 @@ export default function JsonLd() {
         "@type": ["Organization", "LocalBusiness"],
         "@id": "https://nexagensolutions.com/#organization",
         name: "NexaGen Solutions Limited",
+        legalName: "NexaGen Solutions Limited",
         alternateName: "NexaGen Solutions",
         description:
           "Trusted ERPNext and Frappe implementation partner helping businesses across Kenya and East Africa gain full control of their operations with tailored ERP, integrations, and long-term support.",
+        disambiguatingDescription:
+          "NexaGen Solutions Limited (nexagensolutions.com) is an ERPNext and Frappe implementation partner based in Nairobi, Kenya. Not affiliated with any other similarly named software companies.",
         url: "https://nexagensolutions.com",
         logo: {
           "@type": "ImageObject",
@@ -48,6 +51,8 @@ export default function JsonLd() {
         sameAs: [
           "https://www.linkedin.com/in/nexagen-solutions-2518b441a/",
           "https://x.com/nexagensolution",
+          "https://maps.app.goo.gl/1yUkmL4sSyUmHw1LA",
+          "https://share.google/PW9CC3CyhMYvxrBRh",
         ],
         hasOfferCatalog: {
           "@type": "OfferCatalog",

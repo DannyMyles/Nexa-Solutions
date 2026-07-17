@@ -10,6 +10,13 @@ export const metadata: Metadata = {
   title: "Biometric Attendance Integration ERPNext Kenya",
   description:
     "Sync biometric attendance data with ERPNext HR and payroll in Kenya — ZKTeco and Anviz device integration, automatic timesheet generation, and payroll-ready attendance feeds.",
+  keywords: ["biometric integration Kenya", "ZKTeco ERPNext integration", "biometric attendance ERPNext", "payroll attendance sync Kenya", "Anviz integration Kenya"],
+  openGraph: {
+    title: "Biometric Attendance Integration ERPNext Kenya | NexaGen Solutions Limited",
+    description: "Sync biometric attendance data with ERPNext HR and payroll in Kenya — ZKTeco and Anviz device integration.",
+    url: "https://nexagensolutions.com/integrations/biometric-data-integration",
+    type: "website",
+  },
   alternates: { canonical: "https://nexagensolutions.com/integrations/biometric-data-integration" },
 };
 
@@ -64,7 +71,7 @@ export default function BiometricDataIntegrationPage() {
         <div className="relative mx-auto grid max-w-7xl gap-8 px-5 sm:px-6 lg:grid-cols-[1fr_1.15fr] lg:px-8">
             <div>
               <span className="text-sm font-semibold text-[#2F966E] uppercase tracking-wider">Integrations</span>
-              <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 mt-2">{item.label}</h1>
+              <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 mt-2">{`ERPNext ${item.label}`}</h1>
               <p className="text-lg text-gray-600 leading-relaxed mt-4">{item.description}</p>
               <div className="mt-6 flex flex-wrap gap-2">
                 {item.pills.map((tag) => (

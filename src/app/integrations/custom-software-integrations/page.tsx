@@ -10,6 +10,13 @@ export const metadata: Metadata = {
   title: "Custom Software Integrations Kenya",
   description:
     "Bespoke ERPNext integration development in Kenya — custom APIs, webhooks, data transformation, and integration with any system that has an API or data export.",
+  keywords: ["custom ERPNext integration Kenya", "bespoke API integration Kenya", "ERPNext custom development Kenya", "system integration Kenya", "ERPNext webhooks Kenya"],
+  openGraph: {
+    title: "Custom Software Integrations Kenya | NexaGen Solutions Limited",
+    description: "Bespoke ERPNext integration development in Kenya — custom APIs, webhooks, and data transformation.",
+    url: "https://nexagensolutions.com/integrations/custom-software-integrations",
+    type: "website",
+  },
   alternates: { canonical: "https://nexagensolutions.com/integrations/custom-software-integrations" },
 };
 
@@ -64,7 +71,7 @@ export default function CustomSoftwareIntegrationsPage() {
         <div className="relative mx-auto grid max-w-7xl gap-8 px-5 sm:px-6 lg:grid-cols-[1fr_1.15fr] lg:px-8">
             <div>
               <span className="text-sm font-semibold text-[#2F966E] uppercase tracking-wider">Integrations</span>
-              <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 mt-2">{item.label}</h1>
+              <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 mt-2">{`ERPNext ${item.label}`}</h1>
               <p className="text-lg text-gray-600 leading-relaxed mt-4">{item.description}</p>
               <div className="mt-6 flex flex-wrap gap-2">
                 {item.pills.map((tag) => (

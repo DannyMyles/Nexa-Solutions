@@ -17,7 +17,14 @@ import ClientCarousel from "@/components/ClientCarousel";
 export const metadata: Metadata = {
   title: "E-commerce Integration Kenya",
   description:
-    "Connect your online store with ERPNext so orders, inventory, and finance stay synchronized end-to-end.",
+    "ERPNext e-commerce integration in Kenya — sync Shopify, WooCommerce, and custom online stores with inventory, orders, and finance so every sale updates automatically.",
+  keywords: ["e-commerce integration Kenya", "ERPNext e-commerce Kenya", "Shopify ERPNext integration", "WooCommerce ERPNext Kenya", "online store ERP sync"],
+  openGraph: {
+    title: "E-commerce Integration Kenya | NexaGen Solutions Limited",
+    description: "ERPNext e-commerce integration in Kenya — sync online stores with inventory, orders, and finance automatically.",
+    url: "https://nexagensolutions.com/solutions/e-commerce-integration",
+    type: "website",
+  },
   alternates: { canonical: "https://nexagensolutions.com/solutions/e-commerce-integration" },
 };
 
@@ -104,7 +111,7 @@ export default function EcommerceIntegrationPage() {
         <div className="relative mx-auto grid max-w-7xl gap-8 px-5 sm:px-6 lg:grid-cols-[3fr_7fr] lg:px-8">
             <div>
               <span className="text-sm font-semibold text-[#2F966E] uppercase tracking-wider">Solutions</span>
-              <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 mt-2">{item.label}</h1>
+              <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 mt-2">{`ERPNext ${item.label}`}</h1>
               <p className="text-lg text-gray-600 leading-relaxed mt-4">{item.description}</p>
               <div className="mt-6 flex flex-wrap gap-2">
                 {item.pills.map((tag) => (
