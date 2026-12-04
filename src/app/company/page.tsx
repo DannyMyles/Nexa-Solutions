@@ -32,7 +32,7 @@ export default function AboutPage() {
         crumbs={[{ label: "Home", href: "/" }, { label: "About us", href: "/company" }]}
       >
         <ButtonLink href={demoHref} variant="light">Book a demo</ButtonLink>
-        <ButtonLink href="/work" variant="outline-light" arrow={false}>See our work</ButtonLink>
+        <ButtonLink href="/#work" variant="outline-light" arrow={false}>See our work</ButtonLink>
       </PageHero>
 
       <section className="bg-white py-20 sm:py-24">

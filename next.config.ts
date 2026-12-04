@@ -11,6 +11,7 @@ const nextConfig: NextConfig = {
       // Pages folded into others.
       { source: "/process", destination: "/services#approach", permanent: true },
       { source: "/industries", destination: "/solutions", permanent: true },
+      { source: "/work", destination: "/#work", permanent: true },
     ]
   },
 }

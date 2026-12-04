@@ -4,21 +4,16 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react"
 import type { IconType } from "react-icons"
-import { LuArrowRight, LuBriefcase, LuBuilding2, LuChevronDown, LuCode, LuGlobe, LuMenu, LuPhone, LuPlug, LuServer, LuWorkflow, LuX } from "react-icons/lu"
+import { LuArrowRight, LuChevronDown, LuCode, LuGlobe, LuMenu, LuPhone, LuPlug, LuServer, LuWorkflow, LuX } from "react-icons/lu"
 import { Logo } from "./logo"
 import { SocialLinks } from "./social-links"
 import { cn } from "./cn"
-import { company, demoHref, servicesNav, site } from "@/content/site"
+import { demoHref, servicesNav, site } from "@/content/site"
 import { solutions } from "@/content/solutions"
 
 type Menu = "company" | "solutions" | "services" | null
 
 const menuSolutions = solutions.filter((s) => s.inMenu)
-
-const companyIcons: Record<string, IconType> = {
-  "/company": LuBuilding2,
-  "/work": LuBriefcase,
-}
 
 const serviceIcons: Record<string, IconType> = {
   "/services#erp": LuServer,
@@ -92,8 +87,6 @@ export function Header() {
   // Over the dark photo hero at the top of every page the header is see-through with light text.
   const clear = !scrolled && !mobile
 
-  const isActive = (href: string) => pathname === href || (href !== "/" && pathname.startsWith(href + "/"))
-  const groupActive = (hrefs: string[]) => hrefs.some((h) => isActive(h.split("#")[0]))
 
   const navText = (on: boolean) =>
     cn(
@@ -107,7 +100,7 @@ export function Header() {
   const itemRefs = useRef<Partial<Record<NavKey, HTMLElement | null>>>({})
   const [hover, setHover] = useState<NavKey | null>(null)
   const [hi, setHi] = useState<{ left: number; width: number } | null>(null)
-  const activeKey: NavKey | null = groupActive(company.map((c) => c.href))
+  const activeKey: NavKey | null = pathname === "/company"
     ? "company"
     : pathname.startsWith("/solutions")
       ? "solutions"
@@ -196,22 +189,17 @@ export function Header() {
             )}
             style={hi ? { left: hi.left, width: hi.width } : undefined}
           />
-          <div
-            className="relative"
-            onMouseEnter={() => {
-              open("company")
-              setHover("company")
+          <Link
+            ref={(el) => {
+              itemRefs.current.company = el
             }}
-            onFocus={() => setHover("company")}
-            onMouseLeave={closeSoon}
+            href="/company"
+            aria-current={pathname === "/company" ? "page" : undefined}
+            className={navText(pathname === "/company")}
+            {...hoverProps("company")}
           >
-            {trigger("company", "Company", groupActive(company.map((c) => c.href)))}
-            {menu === "company" && (
-              <div id="menu-company" className={cn(shell, "left-1/2 -translate-x-1/2")}>
-                <div className={cn(panel, "w-64 p-2")}>{company.map((c) => item(c.href, companyIcons[c.href] ?? LuArrowRight, c.label))}</div>
-              </div>
-            )}
-          </div>
+            About
+          </Link>
 
           <div
             className="relative"
@@ -295,9 +283,11 @@ export function Header() {
           className="absolute inset-x-0 top-full flex h-[calc(100dvh-4.25rem)] animate-menu border-t border-line flex-col overflow-y-auto bg-white px-5 pb-8 lg:hidden"
         >
           <nav aria-label="Mobile" className="flex flex-col divide-y divide-line">
+            <Link href="/company" className="py-4 text-lg font-semibold text-ink">
+              About
+            </Link>
             {(
               [
-                { id: "company", label: "Company", items: company },
                 {
                   id: "solutions",
                   label: "Solutions",

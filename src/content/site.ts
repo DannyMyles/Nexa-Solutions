@@ -32,7 +32,6 @@ export type NavGroup = { label: string; href: string; items: NavLink[]; wide?: b
 /** Main menu. Solutions items come from the solutions content so the menu and pages never drift. */
 export const company: NavLink[] = [
   { label: "About us", href: "/company", note: "Who we are and what we stand for" },
-  { label: "Our work", href: "/work", note: "Clients and projects" },
 ]
 
 export const servicesNav: NavLink[] = [

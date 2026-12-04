@@ -9,7 +9,7 @@ import { CookieBanner } from "@/components/cookie-banner"
 import { consentScript } from "@/lib/consent-script"
 import { site } from "@/content/site"
 
-// Montserrat: the typeface of the NexaGen wordmark, used for all text.
+// Montserrat: the typeface of the NexaGen wordmark, for headings, labels, buttons and menus.
 const montserrat = localFont({
   src: [
     { path: "../fonts/Montserrat-Regular.ttf", weight: "400", style: "normal" },
@@ -18,6 +18,13 @@ const montserrat = localFont({
     { path: "../fonts/Montserrat-Bold.ttf", weight: "700", style: "normal" },
   ],
   variable: "--font-montserrat",
+  display: "swap",
+})
+
+// Inter: reading text. Served from this site (no Google Fonts request), latin subset, variable weight.
+const inter = localFont({
+  src: [{ path: "../fonts/Inter-Variable-latin.woff2", weight: "400 700", style: "normal" }],
+  variable: "--font-inter",
   display: "swap",
 })
 
@@ -59,7 +66,7 @@ export const viewport: Viewport = { themeColor: "#093c3a" }
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     // suppressHydrationWarning: the head scripts add the "js" class and data-consent-set before React loads.
-    <html lang="en-KE" className={montserrat.variable} suppressHydrationWarning>
+    <html lang="en-KE" className={`${montserrat.variable} ${inter.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
         <script dangerouslySetInnerHTML={{ __html: consentScript }} />

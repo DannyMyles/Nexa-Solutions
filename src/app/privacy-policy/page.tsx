@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicyPage() {
   return (
-    <LegalPage title="Privacy Policy" image="/images/photos/privacy-laptop-lock.jpg" updated="July 2026">
+    <LegalPage title="Privacy Policy" image="/images/photos/privacy-laptop-lock.jpg" updated="December 2026">
 
               <h2>1. Introduction</h2>
               <p>

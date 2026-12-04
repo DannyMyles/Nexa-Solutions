@@ -1,7 +1,7 @@
 import Image from "next/image"
-import Link from "next/link"
-import { LuArrowRight } from "react-icons/lu"
+import { LuArrowUpRight } from "react-icons/lu"
 import { ButtonLink } from "@/components/button"
+import { cn } from "@/components/cn"
 import { ClientLogos } from "@/components/client-logos"
 import { CtaBand } from "@/components/cta-band"
 import { Reveal } from "@/components/reveal"
@@ -86,28 +86,27 @@ export default function Home() {
       </section>
 
       {/* Our work */}
-      <section className="bg-white py-24 sm:py-28">
+      <section id="work" aria-labelledby="work-title" className="scroll-mt-20 bg-white py-24 sm:py-28">
         <div className="container-page">
-          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-            <SectionHeading eyebrow="Our work" title="Recent projects" />
-            <ButtonLink href="/work" variant="text">See our work</ButtonLink>
-          </div>
+          <SectionHeading eyebrow="Our work" title="Systems in daily use by real businesses" id="work-title" />
           <ul className="mt-14 grid gap-5 lg:grid-cols-2">
-            {projects.slice(0, 4).map((p, i) => (
-              <Reveal as="li" key={p.client} delay={(i % 2) * 80} className="min-w-0">
-                <Link href="/work" className="group relative flex h-full min-w-0 flex-col items-start gap-4 rounded-sm border border-line/70 bg-white p-5 transition-[box-shadow,border-color] duration-300 hover:border-mint/50 hover:shadow-soft sm:flex-row sm:items-center sm:gap-6 sm:p-6">
+            {projects.map((p, i) => (
+              <Reveal as="li" key={p.client} delay={(i % 2) * 80} className={cn("min-w-0", i === projects.length - 1 && projects.length % 2 === 1 && "lg:col-span-2")}>
+                <article className="flex h-full min-w-0 flex-col items-start gap-5 rounded-sm border border-line/70 bg-white p-5 sm:flex-row sm:gap-6 sm:p-6">
                   <span className="grid h-20 w-36 shrink-0 place-items-center rounded-sm bg-mist p-3 sm:h-24 sm:w-40 sm:p-4">
                     <Image src={p.logo} alt={p.client} width={220} height={80} unoptimized={p.logo.endsWith(".svg")} className="h-auto max-h-14 w-auto max-w-full object-contain mix-blend-multiply" />
                   </span>
-                  <span className="min-w-0 flex-1 pr-8 sm:pr-0">
-                    <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold uppercase tracking-[0.14em] text-mint-600">
-                      {p.sector}
-                      {p.status && <span className="bg-paper px-2 py-0.5 normal-case tracking-normal text-muted">{p.status}</span>}
-                    </span>
-                    <span className="mt-2 block text-lg font-semibold leading-snug text-ink">{p.title}</span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-xs font-semibold uppercase tracking-[0.14em] text-mint-600">{p.sector}</span>
+                    <h3 className="mt-2 text-lg leading-snug">{p.title}</h3>
+                    <p className="mt-2 text-[0.95rem] text-slate">{p.text}</p>
+                    {p.url && (
+                      <a href={p.url} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-forest hover:text-ink">
+                        Visit website <LuArrowUpRight className="size-4" aria-hidden />
+                      </a>
+                    )}
                   </span>
-                  <LuArrowRight className="absolute bottom-6 right-5 size-5 shrink-0 text-mint-600 transition-transform duration-300 group-hover:translate-x-1 sm:static" aria-hidden />
-                </Link>
+                </article>
               </Reveal>
             ))}
           </ul>
