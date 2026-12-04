@@ -57,23 +57,28 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section aria-labelledby="values-title" className="relative isolate overflow-hidden bg-night py-20 text-white sm:py-24">
-        <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(60rem_30rem_at_85%_0%,rgb(67_187_146/0.18),transparent)]" />
-        <div className="container-page">
-          <p className="eyebrow text-mint-soft">Our values</p>
-          <h2 id="values-title" className="mt-4 text-3xl text-white sm:text-[2.4rem]">
-            We are <span className="text-mint">NICE</span>
-          </h2>
-          <p className="mt-4 max-w-xl text-lg text-white/70">Four habits that shape every project, from the first audit to long-term support.</p>
-          <ul className="mt-12 grid gap-px overflow-hidden rounded-sm border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
+      <section aria-labelledby="values-title" className="py-20 sm:py-24">
+        <div className="container-page grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <p className="eyebrow">Our values</p>
+            <h2 id="values-title" className="mt-3 text-[1.75rem] sm:text-[2.1rem] lg:text-[2.4rem]">
+              We are <span className="text-mint">NICE</span>
+            </h2>
+            <p className="mt-5 max-w-md text-[1.05rem] text-muted">Four habits that shape every project, from the first audit to long-term support.</p>
+          </div>
+          <ul className="divide-y divide-line border-y border-line">
             {values.map((v, i) => (
-              <Reveal as="li" key={v.title} delay={i * 80} className="group relative bg-night p-6 transition-colors duration-500 hover:bg-[#0d4a47] sm:p-8">
-                <span aria-hidden className="block bg-gradient-to-b from-mint to-mint/25 bg-clip-text text-6xl font-bold leading-none tracking-tight text-transparent sm:text-8xl">
+              <Reveal as="li" key={v.title} delay={i * 70} className="flex gap-6 py-7 sm:gap-8">
+                <span aria-hidden className="grid size-14 shrink-0 place-items-center rounded-sm bg-mint-100 text-2xl font-semibold text-mint-800 sm:size-16 sm:text-[1.7rem]">
                   {v.letter}
                 </span>
-                <span aria-hidden className="mt-5 block h-0.5 w-10 bg-mint transition-[width] duration-500 group-hover:w-20 sm:mt-7" />
-                <h3 className="mt-5 text-lg text-white sm:text-xl">{v.title}</h3>
-                <p className="mt-2 text-[0.95rem] leading-relaxed text-white/70">{v.text}</p>
+                <span>
+                  <h3 className="text-lg sm:text-xl">
+                    <span className="text-mint-600">{v.title.charAt(0)}</span>
+                    {v.title.slice(1)}
+                  </h3>
+                  <p className="mt-1.5 text-slate">{v.text}</p>
+                </span>
               </Reveal>
             ))}
           </ul>
