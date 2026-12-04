@@ -9,19 +9,19 @@ export default function JsonLd() {
         legalName: "NexaGen Solutions Limited",
         alternateName: "NexaGen Solutions",
         description:
-          "Trusted ERPNext and Frappe implementation partner helping businesses across Kenya and East Africa gain full control of their operations with tailored ERP, integrations, and long-term support.",
+          "ERPNext implementation, custom business software, integrations (M-Pesa, KRA eTIMS) and websites for businesses in Kenya and East Africa.",
         disambiguatingDescription:
           "NexaGen Solutions Limited (nexagensolutions.com) is an ERPNext and Frappe implementation partner based in Nairobi, Kenya. Not affiliated with any other similarly named software companies.",
         url: "https://nexagensolutions.com",
         logo: {
           "@type": "ImageObject",
-          url: "https://nexagensolutions.com/images/NexaGen Final Logo Concept 111.svg",
-          width: 200,
-          height: 60,
+          url: "https://nexagensolutions.com/images/brand/nexagen-mark.svg",
+          width: 570,
+          height: 398,
         },
-        image: "https://nexagensolutions.com/images/NexaGen Final Logo Concept 111.svg",
+        image: "https://nexagensolutions.com/images/brand/nexagen-mark.svg",
         telephone: "+254758269725",
-        email: "info@nexagensolutions.co.ke",
+        email: "info@nexagensolutions.com",
         address: {
           "@type": "PostalAddress",
           streetAddress: "Riverside Drive, Kofisi",
@@ -45,7 +45,13 @@ export default function JsonLd() {
             "@type": "OpeningHoursSpecification",
             dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
             opens: "08:00",
-            closes: "17:00",
+            closes: "18:00",
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            dayOfWeek: ["Saturday"],
+            opens: "09:00",
+            closes: "13:00",
           },
         ],
         sameAs: [
@@ -76,14 +82,6 @@ export default function JsonLd() {
         description: "ERPNext implementation partner in Kenya — solutions, integrations, and long-term support.",
         publisher: { "@id": "https://nexagensolutions.com/#organization" },
         inLanguage: "en-KE",
-        potentialAction: {
-          "@type": "SearchAction",
-          target: {
-            "@type": "EntryPoint",
-            urlTemplate: "https://nexagensolutions.com/contact?q={search_term_string}",
-          },
-          "query-input": "required name=search_term_string",
-        },
       },
     ],
   };

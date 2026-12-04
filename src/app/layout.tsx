@@ -1,93 +1,80 @@
-import type { Metadata } from "next";
-import "./fonts/montserrat.css";
-import "./globals.css";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import WhatsAppWidget from "@/components/WhatsAppWidget";
-import BackToTop from "@/components/BackToTop";
-import CookieBanner from "@/components/CookieBanner";
-import JsonLd from "@/components/JsonLd";
-import StickyContactBar from "@/components/StickyContactBar";
+import type { Metadata, Viewport } from "next"
+import localFont from "next/font/local"
+import "./globals.css"
+import { Header } from "@/components/header"
+import { Footer } from "@/components/footer"
+import { WhatsAppButton } from "@/components/whatsapp-button"
+import JsonLd from "@/components/JsonLd"
+import { CookieBanner } from "@/components/cookie-banner"
+import { consentScript } from "@/lib/consent-script"
+import { site } from "@/content/site"
+
+// Montserrat: the typeface of the NexaGen wordmark, used for all text.
+const montserrat = localFont({
+  src: [
+    { path: "../fonts/Montserrat-Regular.ttf", weight: "400", style: "normal" },
+    { path: "../fonts/Montserrat-Medium.ttf", weight: "500", style: "normal" },
+    { path: "../fonts/Montserrat-SemiBold.ttf", weight: "600", style: "normal" },
+    { path: "../fonts/Montserrat-Bold.ttf", weight: "700", style: "normal" },
+  ],
+  variable: "--font-montserrat",
+  display: "swap",
+})
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://nexagensolutions.com"),
+  metadataBase: new URL(site.url),
   title: {
-    default: "NexaGen Solutions Limited | ERPNext Implementation in Kenya",
-    template: "%s | NexaGen Solutions Limited",
+    default: "NexaGen Solutions | ERPNext & Business Systems in Kenya",
+    template: "%s | NexaGen Solutions",
   },
-  description:
-    "NexaGen Solutions Limited — trusted ERPNext implementation partner in Kenya. We deliver accounting, HR, payroll, M-Pesa integration, KRA eTIMS, and full ERP systems for businesses across East Africa.",
+  description: site.description,
+  applicationName: site.name,
   keywords: [
     "ERPNext Kenya",
     "ERPNext implementation Kenya",
-    "ERPNext implementors Kenya",
-    "ERPNext partner Kenya",
-    "ERPNext consultant Kenya",
-    "Frappe Kenya",
-    "Frappe implementation Kenya",
     "ERP software Kenya",
-    "ERP implementation Kenya",
-    "ERP Kenya",
-    "M-Pesa ERPNext integration",
-    "KRA eTIMS integration",
     "accounting software Kenya",
-    "HR payroll software Kenya",
-    "hospital management system Kenya",
-    "business automation Kenya",
-    "ERP implementation partner Kenya",
-    "NexaGen Solutions",
+    "HR and payroll software Kenya",
+    "POS system Kenya",
+    "custom software development Kenya",
+    "M-Pesa integration",
+    "KRA eTIMS integration",
   ],
-  authors: [{ name: "NexaGen Solutions Limited" }],
-  creator: "NexaGen Solutions Limited",
-  publisher: "NexaGen Solutions Limited",
-  alternates: {
-    canonical: "https://nexagensolutions.com",
-  },
+  authors: [{ name: site.legalName }],
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "NexaGen Solutions Limited | ERPNext Implementation in Kenya",
-    description:
-      "Trusted ERPNext implementation partner in Kenya — accounting, HR & payroll, M-Pesa, KRA eTIMS, and full ERP systems tailored for East African businesses.",
-    url: "https://nexagensolutions.com",
-    siteName: "NexaGen Solutions Limited",
-    locale: "en_KE",
     type: "website",
+    siteName: site.legalName,
+    locale: "en_KE",
+    url: site.url,
+    title: "NexaGen Solutions | ERPNext & Business Systems in Kenya",
+    description: site.description,
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "NexaGen Solutions Limited | ERPNext Implementation in Kenya",
-    description:
-      "Trusted ERPNext implementation partner in Kenya — accounting, HR, M-Pesa, KRA eTIMS, and full ERP systems for East African businesses.",
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
-};
+  twitter: { card: "summary_large_image" },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
+}
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = { themeColor: "#093c3a" }
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
-      <body className="font-sans antialiased" suppressHydrationWarning>
-        <JsonLd />
-        <Navbar />
-        <main className="min-h-screen pb-18 sm:pb-0">{children}</main>
+    // suppressHydrationWarning: the head scripts add the "js" class and data-consent-set before React loads.
+    <html lang="en-KE" className={montserrat.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        <script dangerouslySetInnerHTML={{ __html: consentScript }} />
+      </head>
+      <body>
+        <a href="#main" className="sr-only z-[60] bg-ink px-5 py-3 text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
+          Skip to content
+        </a>
+        <Header />
+        <main id="main">{children}</main>
         <Footer />
-        <WhatsAppWidget />
-        <StickyContactBar />
-        <BackToTop />
+        <WhatsAppButton />
         <CookieBanner />
+        <JsonLd />
       </body>
     </html>
-  );
+  )
 }

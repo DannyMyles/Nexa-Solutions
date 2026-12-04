@@ -1,56 +1,31 @@
-import Link from "next/link";
-import { FaArrowRight, FaHome } from "react-icons/fa";
+import Link from "next/link"
+import { ButtonLink } from "@/components/button"
+
+const links = [
+  { label: "Solutions", href: "/solutions" },
+  { label: "Services", href: "/services" },
+  { label: "Integrations", href: "/integrations" },
+  { label: "About us", href: "/company" },
+  { label: "Book a demo", href: "/contact?intent=demo" },
+]
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-gray-50 via-white to-gray-100 px-4 text-center">
-      <div className="absolute top-20 left-10 w-64 h-64 bg-[#2F966E]/10 rounded-full blur-3xl" />
-      <div className="absolute bottom-20 right-10 w-72 h-72 bg-[#2F966E]/10 rounded-full blur-3xl" />
-
-      <div className="relative">
-        <p className="text-9xl font-bold text-[#2F966E]/15 select-none">404</p>
-        <div className="-mt-16">
-          <h1 className="text-3xl sm:text-4xl font-bold text-gray-900">Page not found</h1>
-          <p className="mt-4 text-gray-500 max-w-md mx-auto text-base leading-relaxed">
-            This page doesn&apos;t exist or may have been moved. Let&apos;s get you back to somewhere useful.
-          </p>
-
-          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
-            <Link
-              href="/"
-              className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#2F966E] text-white font-semibold rounded-full hover:bg-[#267A5A] transition-colors shadow-lg shadow-[#2F966E]/25"
-            >
-              <FaHome className="w-4 h-4" />
-              Go Home
-            </Link>
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 px-6 py-3.5 border-2 border-gray-200 text-gray-700 font-semibold rounded-full hover:border-[#2F966E] hover:text-[#2F966E] transition-colors"
-            >
-              Contact Us
-              <FaArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-
-          <div className="mt-12 flex flex-wrap justify-center gap-3">
-            {[
-              { label: "Solutions", href: "/solutions/accounting-software" },
-              { label: "Integrations", href: "/integrations/mpesa-integration" },
-              { label: "Industries", href: "/industries" },
-              { label: "About Us", href: "/company" },
-              { label: "Book a Demo", href: "/contact?intent=demo" },
-            ].map((link) => (
-              <Link
-                key={link.label}
-                href={link.href}
-                className="px-4 py-2 text-sm font-semibold text-[#2F966E] bg-[#2F966E]/10 rounded-full hover:bg-[#2F966E]/20 transition-colors"
-              >
-                {link.label}
-              </Link>
-            ))}
-          </div>
+    <section className="flex min-h-[80svh] items-center bg-night pb-20 pt-36">
+      <div className="container-page text-center">
+        <p className="eyebrow text-mint-soft">Error 404</p>
+        <h1 className="mt-4 text-4xl text-white sm:text-5xl">Page not found</h1>
+        <p className="mx-auto mt-5 max-w-md text-lg text-white/80">This page doesn&apos;t exist or has moved. Try one of these instead.</p>
+        <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
+          <ButtonLink href="/" variant="light">Go to the homepage</ButtonLink>
+          <ButtonLink href="/contact" variant="outline-light" arrow={false}>Contact us</ButtonLink>
         </div>
+        <ul className="mt-12 flex flex-wrap justify-center gap-x-6 gap-y-3 text-sm font-semibold">
+          {links.map((l) => (
+            <li key={l.href}><Link href={l.href} className="text-mint-soft hover:text-white">{l.label}</Link></li>
+          ))}
+        </ul>
       </div>
-    </div>
-  );
+    </section>
+  )
 }
