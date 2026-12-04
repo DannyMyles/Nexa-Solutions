@@ -1,167 +1,155 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #1a1a1a;
-  --accent: #2F966E;
-  --accent-dark: #267A5A;
-  --accent-light: #86D4AD;
-}
+/*
+ * NexaGen visual identity, on the calm editorial template used for the Quality Care website:
+ * one typeface (Montserrat, the logo's), generous space, small radii, few boxes.
+ * Colours come from the NexaGen logo: deep teal for dark bands, forest green for links,
+ * mint as the single accent. Buttons stay light (pale mint) rather than solid blocks.
+ */
+@theme {
+  --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-accent: var(--accent);
-  --color-accent-dark: var(--accent-dark);
-  --color-accent-light: var(--accent-light);
-}
+  --color-ink: #0b2b25; /* headings, darkest text */
+  --color-night: #093c3a; /* dark bands: the logo's deepest teal */
+  --color-forest: #1c714a; /* the logo's "Nexa" green: links, small accents */
+  --color-forest-600: #155a3a;
+  --color-mint: #43bb92; /* the logo's "Gen" green: lines, large figures, accents on dark */
+  --color-mint-600: #1f7a55; /* mint-family text on light; 5:1 or better on light surfaces */
+  --color-mint-soft: #9fe0c6; /* mint text on dark bands */
+  --color-mint-100: #dff4ec; /* light buttons and highlights */
+  --color-mint-200: #c6ebdc; /* their hover */
+  --color-mint-800: #11553a; /* text on mint-100/200 */
+  --color-mist: #f7faf9; /* page background */
+  --color-paper: #eef4f1; /* alternate sections */
+  --color-slate: #36463f; /* body text */
+  --color-muted: #586862; /* secondary text; 4.5:1 or better on light surfaces */
+  --color-line: #e7eeea;
 
+  --shadow-soft: 0 1px 2px rgb(11 43 37 / 0.04), 0 12px 32px -14px rgb(11 43 37 / 0.14);
+  --shadow-lift: 0 2px 4px rgb(11 43 37 / 0.05), 0 30px 60px -28px rgb(11 43 37 / 0.35);
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
-}
+  --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
 
-html {
-  scroll-behavior: smooth;
-  font-size: 112.5%; /* 18px base — scales all rem-based Tailwind sizes proportionally */
-}
-
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: #f1f1f1;
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--accent);
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--accent-dark);
-}
-
-/* Animation utilities */
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
+  --animate-marquee: marquee 45s linear infinite;
+  /* Entrance for first-screen content. Pure CSS: starts with the first paint, never waits for JS. */
+  --animate-rise: rise 0.9s var(--ease-luxe) both;
+  --animate-page: rise 0.45s var(--ease-luxe) both;
+  --animate-menu: menu 0.22s var(--ease-luxe) both;
+  @keyframes rise {
+    from { opacity: 0.01; transform: translateY(16px); }
+    to { opacity: 1; transform: none; }
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+  @keyframes menu {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
   }
 }
 
-@keyframes fadeIn {
-  from {
-    opacity: 0;
+@layer base {
+  html {
+    /* 17px base, as on the Quality Care site. */
+    font-size: 106.25%;
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
   }
-  to {
-    opacity: 1;
+  body {
+    background: var(--color-mist);
+    color: var(--color-slate);
+    font-family: var(--font-sans);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+  h1, h2, h3, h4 {
+    color: var(--color-ink);
+    font-weight: 600;
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--color-mint); color: white; }
+  :focus-visible {
+    outline: 2px solid var(--color-mint);
+    outline-offset: 3px;
+    border-radius: 2px;
   }
 }
 
-@keyframes floatSlow {
-  0% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(0, -14px, 0) scale(1.03);
-  }
-  100% {
-    transform: translate3d(0, 0, 0) scale(1);
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
-@keyframes floatSlower {
-  0% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(-10px, -18px, 0) scale(1.04);
-  }
-  100% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
+@utility container-page {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1.1rem;
+  @media (width >= 40rem) { padding-inline: 2rem; }
+  @media (width >= 64rem) { padding-inline: 3rem; }
 }
 
-.animate-fade-in-up {
-  animation: fadeInUp 0.6s ease-out forwards;
+/* Small spaced capitals above headings. */
+@utility eyebrow {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  line-height: 1.6;
+  text-transform: uppercase;
+  color: var(--color-mint-600);
 }
 
-.animate-fade-in {
-  animation: fadeIn 0.4s ease-out forwards;
+/* Readable long-form text (legal pages). */
+@utility prose-ng {
+  line-height: 1.75;
+  & > * + * { margin-top: 1rem; }
+  & h2 { margin-top: 2.5rem; font-size: 1.3rem; }
+  & h3 { margin-top: 1.5rem; font-size: 1.05rem; }
+  & ul { list-style: disc; padding-left: 1.25rem; }
+  & ul > li + li { margin-top: 0.4rem; }
+  & li::marker { color: var(--color-mint); }
+  & a { color: var(--color-forest); font-weight: 600; text-decoration: underline; text-decoration-color: rgb(67 187 146 / 0.5); text-underline-offset: 3px; }
+  & a:hover { text-decoration-color: var(--color-forest); }
+  & strong { color: var(--color-ink); }
 }
 
-.animate-float-slow {
-  animation: floatSlow 14s ease-in-out infinite;
+/* Scroll reveal: hidden only once JavaScript has marked the page (html.js), so content never stays
+   invisible if scripts fail. */
+html.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.8s var(--ease-luxe), transform 0.8s var(--ease-luxe);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+html.js [data-reveal][data-shown] {
+  opacity: 1;
+  transform: none;
 }
 
-.animate-float-slower {
-  animation: floatSlower 18s ease-in-out infinite;
-}
+/* A page that ends on the call to action runs straight into the footer. */
+main:has(> div > section.cta-band:last-child) + footer { margin-top: 0; }
 
-/* Gradient text */
-.gradient-text {
-  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
+@keyframes kenburns { from { transform: scale(1.08); } to { transform: scale(1); } }
+@utility animate-kenburns { animation: kenburns 14s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .animate-kenburns { animation: none; } }
 
-/* Card hover effects */
-.card-hover {
-  transition: all 0.3s ease;
-}
+/* Visitors who already chose never see the cookie banner, not even for a frame (set by the <head> script). */
+html[data-consent-set] .consent-banner:not([data-reopened]) { display: none; }
 
-.card-hover:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 40px rgba(20, 184, 166, 0.15);
-}
-
-/* Marquee animations */
-@keyframes marquee-left {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-
-@keyframes marquee-right {
-  from { transform: translateX(-50%); }
-  to { transform: translateX(0%); }
-}
-
-.animate-marquee-left {
-  animation: marquee-left 40s linear infinite;
-}
-
-.animate-marquee-right {
-  animation: marquee-right 40s linear infinite;
-}
-
-.marquee-track:hover .animate-marquee-left,
-.marquee-track:hover .animate-marquee-right {
-  animation-play-state: paused;
-}
-
-/* Smooth button styles — scoped to CTA links only, not nav buttons */
-a.inline-flex,
-a[href],
-button[type="submit"] {
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-a.inline-flex:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(19, 172, 179, 0.25);
-}
-
-/* Nav dropdown triggers must not inherit the CTA lift/glow */
-nav button {
-  transition: color 0.2s ease, background-color 0.2s ease;
+/* On phones the cookie banner and the WhatsApp button would overlap; the button waits until it's answered. */
+@media (width < 40rem) {
+  html:not([data-consent-set]) .wa-widget,
+  html[data-consent-open] .wa-widget { display: none; }
 }

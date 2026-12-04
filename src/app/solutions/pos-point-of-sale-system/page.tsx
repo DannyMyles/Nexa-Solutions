@@ -1,5 +1,0 @@
-import { redirect } from "next/navigation";
-
-export default function PosPointOfSaleRedirect() {
-  redirect("/solutions/pos-system");
-}
