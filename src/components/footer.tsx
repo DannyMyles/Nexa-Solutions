@@ -8,7 +8,7 @@ import { solutions } from "@/content/solutions"
 const companyLinks = [
   { label: "About us", href: "/company" },
   { label: "How we work", href: "/services#approach" },
-  { label: "Our work", href: "/work" },
+  { label: "Our work", href: "/#work" },
   { label: "Services", href: "/services" },
   { label: "Integrations", href: "/integrations" },
   { label: "Book a demo", href: demoHref },
